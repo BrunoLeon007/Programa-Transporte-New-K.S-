@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Paletes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon-center">
+      <!-- Ícone SVG de palete, pode trocar por <img src="sua-imagem.png" alt="Palete"> -->
+      <img src="assets/images.png" alt="Imagem simbolo DN">
+      <rect x="8" y="36" width="48" height="8" rx="2"/>
+      <rect x="8" y="48" width="48" height="8" rx="2"/>
+      <rect x="12" y="28" width="8" height="8" rx="2"/>
+      <rect x="28" y="28" width="8" height="8" rx="2"/>
+      <rect x="44" y="28" width="8" height="8" rx="2"/>
+      </svg>
+    </div>
+    <h2>Saída de Palete</h2>
+    <div class="section" id="saida-section">
+      <label>Número Palete</label>
+      <input type="text" id="numPaleteSaida" required>
+      <label>Posição Antiga</label>
+      <input type="text" id="posAntigaSaida" required>
+      <label>Horário Saída</label>
+      <input type="time" id="horaSaida" required>
+      <label>Data Saída</label>
+      <input type="date" id="dataSaida" required>
+      <label>Placa do Caminhão</label>
+      <input type="text" id="placaCaminhao" required>
+      <button onclick="registrarSaida()">Registrar Saída</button>
+      <div class="result" id="saidaResult"></div>
+    </div>
+
+    <h2>Conferência de Recebimento</h2>
+    <div class="section" id="conferencia-section">
+      <label>Número Palete</label>
+      <input type="text" id="numPaleteConf" required>
+      <label>Posição Antiga</label>
+      <input type="text" id="posAntigaConf" required>
+      <label>Horário Saída</label>
+      <input type="time" id="horaSaidaConf" required>
+      <label>Data Saída</label>
+      <input type="date" id="dataSaidaConf" required>
+      <label>Placa do Caminhão</label>
+      <input type="text" id="placaCaminhaoConf" required>
+      <label>Conferência</label>
+      <select id="conferenciaStatus">
+        <option value="ok">OK</option>
+        <option value="desacordo">Desacordo</option>
+      </select>
+      <button onclick="conferirRecebimento()">Confirmar Conferência</button>
+      <div class="result" id="conferenciaResult"></div>
+    </div>
+
+    <h2>Nova Alocação</h2>
+    <div class="section" id="alocacao-section">
+      <label>Número Palete</label>
+      <input type="text" id="numPaleteAloc" required>
+      <label>Posição Antiga</label>
+      <input type="text" id="posAntigaAloc" required>
+      <label>Posição Nova</label>
+      <input type="text" id="posNovaAloc" required>
+      <label>Nome Operador</label>
+      <input type="text" id="nomeOperador" required>
+      <button onclick="alocarMaterial()">Alocar Material</button>
+      <div class="result" id="alocacaoResult"></div>
+    </div>
+  </div>
+
+  <script>
+    function registrarSaida() {
+      document.getElementById('saidaResult').textContent = "Saída registrada com sucesso!";
+      document.getElementById('numPaleteSaida').value = "";
+      document.getElementById('posAntigaSaida').value = "";
+      document.getElementById('horaSaida').value = "";
+      document.getElementById('dataSaida').value = "";
+      document.getElementById('placaCaminhao').value = "";
+      setTimeout(() => { document.getElementById('saidaResult').textContent = ""; }, 2000);
+    }
+
+    function conferirRecebimento() {
+      const status = document.getElementById('conferenciaStatus').value;
+      if (status === "ok") {
+        document.getElementById('conferenciaResult').textContent = "Conferência OK!";
+      } else {
+        document.getElementById('conferenciaResult').textContent = "Desacordo registrado!";
+      }
+      document.getElementById('numPaleteConf').value = "";
+      document.getElementById('posAntigaConf').value = "";
+      document.getElementById('horaSaidaConf').value = "";
+      document.getElementById('dataSaidaConf').value = "";
+      document.getElementById('placaCaminhaoConf').value = "";
+      document.getElementById('conferenciaStatus').value = "ok";
+      setTimeout(() => { document.getElementById('conferenciaResult').textContent = ""; }, 2000);
+    }
+
+    function alocarMaterial() {
+      document.getElementById('alocacaoResult').textContent = "Material alocado com sucesso!";
+      document.getElementById('numPaleteAloc').value = "";
+      document.getElementById('posAntigaAloc').value = "";
+      document.getElementById('posNovaAloc').value = "";
+      document.getElementById('nomeOperador').value = "";
+      setTimeout(() => { document.getElementById('alocacaoResult').textContent = ""; }, 2000);
+    }
+  </script>
+</body>
+</html>
